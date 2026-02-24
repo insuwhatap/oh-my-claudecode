@@ -68,10 +68,14 @@ import {
 import { getRuntimePackageVersion } from '../lib/version.js';
 import { launchCommand } from './launch.js';
 import { interopCommand } from './interop.js';
+import { warnIfWin32 } from '../platform/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const version = getRuntimePackageVersion();
+
+// Warn if running on native Windows (win32)
+warnIfWin32();
 
 const program = new Command();
 
